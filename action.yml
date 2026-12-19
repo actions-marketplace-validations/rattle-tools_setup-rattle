@@ -58,7 +58,7 @@ runs:
       uses: actions/cache@v4
       with:
         path: ${{ runner.tool_cache }}/rattle/${{ inputs.version }}
-        key: setup-rattle-${{ runner.os }}-${{ runner.arch }}-${{ inputs.version }}-${{ hashFiles(format('{0}/checksums.txt', github.action_path)) }}
+        key: setup-rattle-${{ runner.os }}-${{ runner.arch }}-${{ inputs.version }}-${{ inputs.sha256 }}
 
     - name: Install Rattle toolchain
       id: install

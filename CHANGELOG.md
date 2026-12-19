@@ -1,6 +1,11 @@
 # Changelog
 
-## 1.0.0 - unreleased
+## 1.0.1
+- Fix: the cache key used `hashFiles` on the action's own directory, which GitHub rejects, so every
+  run with the default `cache: true` failed. The key now uses the version and `sha256` input.
+  1.0.0 is unusable with caching enabled; use 1.0.1 or later.
+
+## 1.0.0
 - Initial release: installs the precompiled toolchain from rattle-tools/rattle-toolchain,
   verifies the archive SHA-256, exports `RATTLE_HOME`, extends `PATH`, writes a bazelrc entry
   that resolves `bazel_dep(name = "rattle")`, and installs a checksum-verified Bazel 9.3.1.
